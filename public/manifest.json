@@ -5,6 +5,7 @@
   "version": "0.1.0",
   "description": "Cohere Transcribe 2 Nano / 汎用 ONNX ASR とローカル LLM で会議音声を完全ローカル文字起こし・用語辞書補正・自動要約し、Sansan コンタクト登録にも対応する Mac/Windows 向けサイドパネル拡張機能",
   "permissions": [
+    "identity",
     "sidePanel",
     "storage",
     "unlimitedStorage"
@@ -12,7 +13,9 @@
   "host_permissions": [
     "https://huggingface.co/*",
     "https://*.hf.co/*",
-    "https://api.sansan.com/*"
+    "https://api.sansan.com/*",
+    "https://login.microsoftonline.com/*",
+    "https://graph.microsoft.com/*"
   ],
   "action": {
     "default_title": "Local Scribe サイドパネルを開く",

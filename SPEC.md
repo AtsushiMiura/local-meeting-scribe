@@ -118,7 +118,7 @@
 - **永続化**: `unlimitedStorage` 権限＋起動時 `navigator.storage.persist()` でブラウザによるモデルキャッシュの自動削除を抑制。
 - **削除トリガー**: 「モデルキャッシュ削除」（推論を停止して対象の Cache Storage を削除）、「録音履歴を全削除」、および `historyRetentionDays`（デフォルト 7 日 / 0 で無効）による起動時自動パージ。
 - **Markdown 保存**　通常ダウンロードまたは選択したローカルフォルダへの書き出しで保存を完了する。OneDrive 同期フォルダを選んだときは、その後の同期を端末の OneDrive クライアントに委ねる。
-- **将来の Issue 候補**　Entra ID 認証による Graph 直接アップロード。委任権限 `Files.ReadWrite.AppFolder` 自体は管理者同意を必須としない。導入時に組織のユーザー同意ポリシーを確認し、希望者が本人の OneDrive アプリ専用フォルダへ送る任意機能として検討する。
+- **OneDrive 直接保存の試作**　設定画面からサインインし、Microsoft Graph の委任権限 `Files.ReadWrite.AppFolder` で固定のテスト文を保存する。`approot` から取得したフォルダー ID を使い、保存後にファイル名とバイト数を確認する。会議の Markdown を直接送る機能は今後の検討対象とする。
 
 ---
 
@@ -165,7 +165,7 @@ local-meeting-scribe/
 │   │   └── cryptoStore.ts          # Web Crypto AES-GCM 256-bit API Key 保管
 │   ├── export/
 │   │   ├── markdown.ts             # Markdown 整形・保存・ファイル名サニタイズ
-│   │   └── onedriveStub.ts         # 将来の Graph API 直接連携用スタブ
+│   │   └── onedrive.ts             # OneDrive 検証用の認証・保存
 │   ├── components/
 │   │   ├── SansanDialog.tsx        # Sansan 名刺検索・編集プレビュー・送信ダイアログ
 │   │   └── ui/                     # shadcn/ui (badge, button, card, dialog, input, select, switch, tabs, textarea)
