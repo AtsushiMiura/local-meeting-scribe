@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { MeetingAudioCapture } from "@/audio/capture";
 import { RecordingTranscript } from "@/audio/recordingTranscript";
+import { OneDriveTrial } from "@/components/OneDriveTrial";
 import { SansanDialog } from "@/components/SansanDialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -941,6 +942,7 @@ export function App() {
         {/* Settings & History Tab */}
         <TabsContent value="settings" className="min-h-0 flex-1 overflow-y-auto pb-3">
           <div className="space-y-3">
+            <OneDriveTrial />
             {/* Sansan API Key (AES-GCM Encrypted) */}
             <Card>
               <CardHeader>
