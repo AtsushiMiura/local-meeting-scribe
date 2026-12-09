@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Local Scribe — オンデバイス会議文字起こし＆要約",
+  "short_name": "Local Scribe",
+  "version": "0.1.0",
+  "description": "Cohere Transcribe 2 Nano / 汎用 ONNX ASR とローカル LLM で会議音声を完全ローカル文字起こし・用語辞書補正・自動要約し、Sansan コンタクト登録にも対応する Mac/Windows 向けサイドパネル拡張機能",
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "unlimitedStorage"
+  ],
+  "host_permissions": [
+    "https://huggingface.co/*",
+    "https://*.hf.co/*",
+    "https://api.sansan.com/*"
+  ],
+  "action": {
+    "default_title": "Local Scribe サイドパネルを開く",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self';"
+  }
+}
